@@ -339,6 +339,26 @@ export const GALLERY_ARTWORKS: ArtworkItem[] = [
     provenance: 'Birch Cradle Panel · Sealed Matte Beeswax',
     showInMainGallery: true,
   },
+  {
+    id: 'amber-sanctuary',
+    plateNo: 'Plate 12',
+    accessionNo: 'ACC. 2026.12',
+    title: 'AMBER SANCTUARY',
+    medium: 'Oil & Gold Leaf on Raw Linen',
+    category: 'oil',
+    year: '2026',
+    dimensions: '40 × 30 in',
+    price: '₹49,500',
+    status: 'Available',
+    rating: '5.0',
+    image: '/src/assets/images/painting_amber_sanctuary_1797573720203.jpg',
+    aspectClass: 'aspect-[4/3]',
+    alt: 'Amber Sanctuary — luminous oil and gold leaf painting on raw Belgian linen with saffron ochre archway, deep emerald shadows, and warm courtyard light',
+    description:
+      'Glowing saffron ochre, deep botanical emerald shadows, and burnished gold leaf illuminate a quiet arched courtyard on exposed Belgian linen.',
+    provenance: 'Kala Ghoda Courtyard Series · Dark Walnut Frame',
+    showInMainGallery: true,
+  },
 ];
 
 export const ALL_INSPECTABLE_ARTWORKS: ArtworkItem[] = [
@@ -350,7 +370,7 @@ export const ALL_INSPECTABLE_ARTWORKS: ArtworkItem[] = [
 export const GALLERY_WINGS = [
   {
     wing: 'Wing I · Earth & Obsidian',
-    works: '7 Originals',
+    works: '8 Originals',
     description: 'Tactile oil, cold-wax, and nocturnal lapis works on raw Belgian linen and birch.',
     filter: 'oil' as const,
   },

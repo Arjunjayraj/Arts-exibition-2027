@@ -189,7 +189,7 @@ export default function App() {
                   <div className="flex items-center gap-3 border-b border-white/15 pb-4">
                     <span className="w-6 h-px bg-[#C8A25A]" aria-hidden="true" />
                     <span className="text-xs uppercase tracking-widest text-[#C8A25A]">
-                      First Solo Show · 11 Originals · 2026
+                      First Solo Show · 12 Originals · 2026
                     </span>
                   </div>
 
