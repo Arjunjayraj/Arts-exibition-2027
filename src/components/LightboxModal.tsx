@@ -81,7 +81,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
           {/* Stage Controls */}
           <div className="absolute top-4 left-4 right-4 z-20 flex flex-wrap items-center justify-between gap-2">
             <div
-              className={`inline-flex items-center p-1 rounded-[2px] border ${
+              className={`inline-flex items-center p-1 rounded-[2px] border transition-colors ${
                 roomMode
                   ? 'bg-[#F8F5EE]/95 border-[#D6CEC0]'
                   : 'bg-[#121513]/85 border-white/20'
@@ -90,7 +90,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
               <button
                 type="button"
                 onClick={() => setRoomMode(false)}
-                className={`px-3 py-1.5 text-[11px] font-medium uppercase tracking-widest rounded-[2px] transition-colors whitespace-nowrap cursor-pointer ${
+                className={`px-3 py-1.5 text-[11px] font-medium uppercase tracking-widest rounded-[2px] transition-all active:scale-95 whitespace-nowrap cursor-pointer ${
                   !roomMode
                     ? 'bg-[#C8A25A] text-[#121513]'
                     : 'text-[#4C4942] hover:text-[#1D1E1C]'
@@ -101,7 +101,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
               <button
                 type="button"
                 onClick={() => setRoomMode(true)}
-                className={`px-3 py-1.5 text-[11px] font-medium uppercase tracking-widest rounded-[2px] transition-colors whitespace-nowrap cursor-pointer ${
+                className={`px-3 py-1.5 text-[11px] font-medium uppercase tracking-widest rounded-[2px] transition-all active:scale-95 whitespace-nowrap cursor-pointer ${
                   roomMode
                     ? 'bg-[#182921] text-[#F8F5EE]'
                     : 'text-white/80 hover:text-white'
@@ -115,7 +115,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
               type="button"
               onClick={() => setIsZoomed((z) => !z)}
               aria-label={isZoomed ? 'Reset zoom' : 'Zoom in on brushwork'}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-[11px] font-medium uppercase tracking-widest rounded-[2px] border transition-colors whitespace-nowrap cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-[11px] font-medium uppercase tracking-widest rounded-[2px] border motion-press whitespace-nowrap cursor-pointer ${
                 roomMode
                   ? 'bg-[#F8F5EE]/95 border-[#D6CEC0] text-[#1D1E1C] hover:bg-white'
                   : 'bg-[#121513]/85 border-white/20 text-[#F8F5EE] hover:bg-[#182921]'
@@ -138,8 +138,9 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
           {/* Canvas Frame */}
           <div className="relative z-10 flex flex-col items-center justify-center w-full mt-10 mb-4 overflow-hidden">
             <div
+              key={artwork.id}
               onClick={() => setIsZoomed((z) => !z)}
-              className={`transition-transform duration-300 ease-out cursor-${
+              className={`animate-fade-up transition-transform duration-300 ease-out cursor-${
                 isZoomed ? 'zoom-out' : 'zoom-in'
               } ${
                 roomMode
@@ -162,7 +163,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
             </div>
 
             {roomMode && (
-              <div className="mt-8 w-full max-w-md flex flex-col items-center">
+              <div className="mt-8 w-full max-w-md flex flex-col items-center animate-text-line">
                 <div className="w-64 h-3 bg-[#182921]/85 border border-[#121513]" />
                 <div className="w-48 flex justify-between px-4">
                   <div className="w-2 h-5 bg-[#4C4942]" />
@@ -177,7 +178,10 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
         </div>
 
         {/* Right: Accession Catalogue Metadata */}
-        <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-6 bg-[#F8F5EE]">
+        <div
+          key={`meta-${artwork.id}`}
+          className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-6 bg-[#F8F5EE] animate-text-line"
+        >
           <div className="flex flex-col gap-5">
             <div className="flex items-start justify-between gap-4 border-b border-[#D6CEC0] pb-4">
               <div>
@@ -195,7 +199,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                 type="button"
                 onClick={onClose}
                 aria-label="Close artwork inspection"
-                className="inline-flex items-center justify-center w-10 h-10 border border-[#D6CEC0] rounded-[2px] text-[#1D1E1C] hover:bg-[#EBE5DA] transition-colors shrink-0 cursor-pointer"
+                className="inline-flex items-center justify-center w-10 h-10 border border-[#D6CEC0] rounded-[2px] text-[#1D1E1C] hover:bg-[#EBE5DA] motion-press shrink-0 cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -205,7 +209,6 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
               {artwork.description}
             </p>
 
-            {/* Museum Accession Definition List */}
             <dl className="divide-y divide-[#D6CEC0] border-y border-[#D6CEC0] text-sm">
               <div className="py-2.5 flex items-center justify-between gap-4">
                 <dt className="text-xs uppercase tracking-widest text-[#4C4942]">Artist</dt>
@@ -252,7 +255,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
             <button
               type="button"
               onClick={() => onEnquire(artwork)}
-              className="w-full inline-flex items-center justify-center bg-[#182921] text-[#F8F5EE] px-6 py-3.5 rounded-[2px] text-xs font-medium uppercase tracking-widest hover:bg-[#9A3D24] transition-colors cursor-pointer"
+              className="w-full inline-flex items-center justify-center bg-[#182921] text-[#F8F5EE] px-6 py-3.5 rounded-[2px] text-xs font-medium uppercase tracking-widest hover:bg-[#9A3D24] motion-press btn-sheen cursor-pointer"
             >
               {artwork.status === 'Reserved'
                 ? 'Join Waitlist / Enquire'
@@ -263,7 +266,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
               <button
                 type="button"
                 onClick={handlePrev}
-                className="inline-flex items-center gap-1.5 px-4 py-2 border border-[#D6CEC0] rounded-[2px] text-xs uppercase tracking-widest text-[#1D1E1C] hover:bg-[#EBE5DA] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 border border-[#D6CEC0] rounded-[2px] text-xs uppercase tracking-widest text-[#1D1E1C] hover:bg-[#EBE5DA] motion-press cursor-pointer"
               >
                 <ChevronLeft className="w-4 h-4" aria-hidden="true" />
                 <span>Previous</span>
@@ -274,7 +277,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
               <button
                 type="button"
                 onClick={handleNext}
-                className="inline-flex items-center gap-1.5 px-4 py-2 border border-[#D6CEC0] rounded-[2px] text-xs uppercase tracking-widest text-[#1D1E1C] hover:bg-[#EBE5DA] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 border border-[#D6CEC0] rounded-[2px] text-xs uppercase tracking-widest text-[#1D1E1C] hover:bg-[#EBE5DA] motion-press cursor-pointer"
               >
                 <span>Next</span>
                 <ChevronRight className="w-4 h-4" aria-hidden="true" />
