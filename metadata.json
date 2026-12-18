@@ -1,0 +1,6 @@
+{
+  "name": "The Art Sanctuary — Aarav Menon Solo Exhibition",
+  "description": "An intimate solo fine-art exhibition by emerging contemporary painter Aarav Menon, featuring original oil, watercolour, and mixed-media works on raw Belgian linen.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
