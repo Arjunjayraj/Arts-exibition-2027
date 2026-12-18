@@ -66,16 +66,16 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-labelledby="lightbox-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#1B1C1C]/88 p-4 sm:p-6 overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#121513]/90 backdrop-blur-xs p-4 sm:p-6 overflow-y-auto"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="bg-[#F7F4ED] text-[#252525] border border-[#D9C2BA] rounded-[4px] max-w-6xl w-full overflow-hidden grid grid-cols-1 lg:grid-cols-12 shadow-2xl my-auto">
+      <div className="animate-modal-in bg-[#F8F5EE] text-[#1D1E1C] border border-[#C8A25A]/45 rounded-[4px] max-w-6xl w-full overflow-hidden grid grid-cols-1 lg:grid-cols-12 shadow-2xl my-auto">
         {/* Left: Artwork Stage */}
         <div
-          className={`lg:col-span-7 relative flex flex-col items-center justify-center p-6 sm:p-10 min-h-[360px] lg:min-h-[600px] transition-colors duration-200 ${
-            roomMode ? 'bg-[#EDE9E0]' : 'bg-[#1B1C1C]'
+          className={`lg:col-span-7 relative flex flex-col items-center justify-center p-6 sm:p-10 min-h-[360px] lg:min-h-[600px] transition-colors duration-300 ${
+            roomMode ? 'bg-[#EBE5DA]' : 'bg-[#121513]'
           }`}
         >
           {/* Stage Controls */}
@@ -83,8 +83,8 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
             <div
               className={`inline-flex items-center p-1 rounded-[2px] border ${
                 roomMode
-                  ? 'bg-[#F7F4ED]/95 border-[#D9C2BA]'
-                  : 'bg-[#1B1C1C]/85 border-white/20'
+                  ? 'bg-[#F8F5EE]/95 border-[#D6CEC0]'
+                  : 'bg-[#121513]/85 border-white/20'
               }`}
             >
               <button
@@ -92,8 +92,8 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                 onClick={() => setRoomMode(false)}
                 className={`px-3 py-1.5 text-[11px] font-medium uppercase tracking-widest rounded-[2px] transition-colors whitespace-nowrap cursor-pointer ${
                   !roomMode
-                    ? 'bg-[#F7F4ED] text-[#252525]'
-                    : 'text-[#53433E] hover:text-[#252525]'
+                    ? 'bg-[#C8A25A] text-[#121513]'
+                    : 'text-[#4C4942] hover:text-[#1D1E1C]'
                 }`}
               >
                 Studio Wall
@@ -103,7 +103,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                 onClick={() => setRoomMode(true)}
                 className={`px-3 py-1.5 text-[11px] font-medium uppercase tracking-widest rounded-[2px] transition-colors whitespace-nowrap cursor-pointer ${
                   roomMode
-                    ? 'bg-[#252525] text-[#F7F4ED]'
+                    ? 'bg-[#182921] text-[#F8F5EE]'
                     : 'text-white/80 hover:text-white'
                 }`}
               >
@@ -117,8 +117,8 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
               aria-label={isZoomed ? 'Reset zoom' : 'Zoom in on brushwork'}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-[11px] font-medium uppercase tracking-widest rounded-[2px] border transition-colors whitespace-nowrap cursor-pointer ${
                 roomMode
-                  ? 'bg-[#F7F4ED]/95 border-[#D9C2BA] text-[#252525] hover:bg-white'
-                  : 'bg-[#1B1C1C]/85 border-white/20 text-[#F7F4ED] hover:bg-[#252525]'
+                  ? 'bg-[#F8F5EE]/95 border-[#D6CEC0] text-[#1D1E1C] hover:bg-white'
+                  : 'bg-[#121513]/85 border-white/20 text-[#F8F5EE] hover:bg-[#182921]'
               }`}
             >
               {isZoomed ? (
@@ -143,8 +143,8 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                 isZoomed ? 'zoom-out' : 'zoom-in'
               } ${
                 roomMode
-                  ? 'border-[6px] border-[#252525] p-2 bg-[#F7F4ED] shadow-xl max-w-[440px]'
-                  : 'border border-white/15 max-w-[540px]'
+                  ? 'border-[6px] border-[#1D1E1C] p-2 bg-[#F8F5EE] shadow-xl max-w-[440px]'
+                  : 'border border-[#C8A25A]/30 max-w-[540px]'
               }`}
               style={{
                 transform: isZoomed ? 'scale(1.5)' : 'scale(1)',
@@ -163,12 +163,12 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
 
             {roomMode && (
               <div className="mt-8 w-full max-w-md flex flex-col items-center">
-                <div className="w-64 h-3 bg-[#D9C2BA]/80 border border-[#86736D]/40" />
+                <div className="w-64 h-3 bg-[#182921]/85 border border-[#121513]" />
                 <div className="w-48 flex justify-between px-4">
-                  <div className="w-2 h-5 bg-[#86736D]/60" />
-                  <div className="w-2 h-5 bg-[#86736D]/60" />
+                  <div className="w-2 h-5 bg-[#4C4942]" />
+                  <div className="w-2 h-5 bg-[#4C4942]" />
                 </div>
-                <span className="mt-2 text-[11px] uppercase tracking-widest text-[#53433E]">
+                <span className="mt-2 text-[11px] uppercase tracking-widest text-[#4C4942]">
                   Gallery Bench · Scale Context ({artwork.dimensions})
                 </span>
               </div>
@@ -177,16 +177,16 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
         </div>
 
         {/* Right: Accession Catalogue Metadata */}
-        <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-6 bg-[#F7F4ED]">
+        <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-6 bg-[#F8F5EE]">
           <div className="flex flex-col gap-5">
-            <div className="flex items-start justify-between gap-4 border-b border-[#D9C2BA] pb-4">
+            <div className="flex items-start justify-between gap-4 border-b border-[#D6CEC0] pb-4">
               <div>
-                <p className="text-[11px] uppercase tracking-widest text-[#755A2A]">
-                  {artwork.accessionNo} · Exhibition Plate
+                <p className="text-[11px] uppercase tracking-widest text-[#9A3D24]">
+                  {artwork.accessionNo} · {artwork.plateNo}
                 </p>
                 <h2
                   id="lightbox-title"
-                  className="font-artwork text-2xl sm:text-3xl font-semibold text-[#252525] uppercase tracking-wide mt-1"
+                  className="font-artwork text-2xl sm:text-3xl font-semibold text-[#1D1E1C] uppercase tracking-wide mt-1"
                 >
                   {artwork.title}
                 </h2>
@@ -195,52 +195,52 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                 type="button"
                 onClick={onClose}
                 aria-label="Close artwork inspection"
-                className="inline-flex items-center justify-center w-10 h-10 border border-[#D9C2BA] rounded-[2px] text-[#252525] hover:bg-[#EDE9E0] transition-colors shrink-0 cursor-pointer"
+                className="inline-flex items-center justify-center w-10 h-10 border border-[#D6CEC0] rounded-[2px] text-[#1D1E1C] hover:bg-[#EBE5DA] transition-colors shrink-0 cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <p className="text-[15px] leading-relaxed text-[#53433E]">
+            <p className="text-[15px] leading-relaxed text-[#4C4942]">
               {artwork.description}
             </p>
 
             {/* Museum Accession Definition List */}
-            <dl className="divide-y divide-[#D9C2BA] border-y border-[#D9C2BA] text-sm">
+            <dl className="divide-y divide-[#D6CEC0] border-y border-[#D6CEC0] text-sm">
               <div className="py-2.5 flex items-center justify-between gap-4">
-                <dt className="text-xs uppercase tracking-widest text-[#53433E]">Artist</dt>
-                <dd className="text-[#252525] font-medium">Aarav Menon</dd>
+                <dt className="text-xs uppercase tracking-widest text-[#4C4942]">Artist</dt>
+                <dd className="text-[#1D1E1C] font-medium">Aarav Menon</dd>
               </div>
               <div className="py-2.5 flex items-center justify-between gap-4">
-                <dt className="text-xs uppercase tracking-widest text-[#53433E]">Medium</dt>
-                <dd className="text-[#252525] text-right">{artwork.medium}</dd>
+                <dt className="text-xs uppercase tracking-widest text-[#4C4942]">Medium</dt>
+                <dd className="text-[#1D1E1C] text-right">{artwork.medium}</dd>
               </div>
               <div className="py-2.5 flex items-center justify-between gap-4">
-                <dt className="text-xs uppercase tracking-widest text-[#53433E]">Dimensions</dt>
-                <dd className="text-[#252525] tabular-nums">{artwork.dimensions}</dd>
+                <dt className="text-xs uppercase tracking-widest text-[#4C4942]">Dimensions</dt>
+                <dd className="text-[#1D1E1C] tabular-nums">{artwork.dimensions}</dd>
               </div>
               <div className="py-2.5 flex items-center justify-between gap-4">
-                <dt className="text-xs uppercase tracking-widest text-[#53433E]">Year</dt>
-                <dd className="text-[#252525] tabular-nums">{artwork.year}</dd>
+                <dt className="text-xs uppercase tracking-widest text-[#4C4942]">Year</dt>
+                <dd className="text-[#1D1E1C] tabular-nums">{artwork.year}</dd>
               </div>
               <div className="py-2.5 flex items-center justify-between gap-4">
-                <dt className="text-xs uppercase tracking-widest text-[#53433E]">Provenance</dt>
-                <dd className="text-[#252525] text-right text-xs">{artwork.provenance}</dd>
+                <dt className="text-xs uppercase tracking-widest text-[#4C4942]">Provenance</dt>
+                <dd className="text-[#1D1E1C] text-right text-xs">{artwork.provenance}</dd>
               </div>
               <div className="py-2.5 flex items-center justify-between gap-4">
-                <dt className="text-xs uppercase tracking-widest text-[#53433E]">Visitor Rating</dt>
-                <dd className="inline-flex items-center gap-1.5 text-[#252525] tabular-nums">
-                  <Star className="w-3.5 h-3.5 fill-[#C5A46D] text-[#C5A46D]" aria-hidden="true" />
+                <dt className="text-xs uppercase tracking-widest text-[#4C4942]">Visitor Rating</dt>
+                <dd className="inline-flex items-center gap-1.5 text-[#1D1E1C] tabular-nums">
+                  <Star className="w-3.5 h-3.5 fill-[#C8A25A] text-[#C8A25A]" aria-hidden="true" />
                   <span>{artwork.rating} / 5.0</span>
                 </dd>
               </div>
               <div className="py-3 flex items-center justify-between gap-4">
-                <dt className="text-xs uppercase tracking-widest text-[#53433E]">
+                <dt className="text-xs uppercase tracking-widest text-[#4C4942]">
                   Acquisition Price
                 </dt>
-                <dd className="text-lg font-medium text-[#252525] tabular-nums">
+                <dd className="text-lg font-medium text-[#1D1E1C] tabular-nums">
                   {artwork.price}{' '}
-                  <span className="text-xs uppercase tracking-wider text-[#53433E] font-normal">
+                  <span className="text-xs uppercase tracking-wider text-[#182921] font-normal">
                     · {artwork.status}
                   </span>
                 </dd>
@@ -252,7 +252,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
             <button
               type="button"
               onClick={() => onEnquire(artwork)}
-              className="w-full inline-flex items-center justify-center bg-[#8F4C33] text-white px-6 py-3.5 rounded-[2px] text-xs font-medium uppercase tracking-widest hover:bg-[#252525] transition-colors cursor-pointer"
+              className="w-full inline-flex items-center justify-center bg-[#182921] text-[#F8F5EE] px-6 py-3.5 rounded-[2px] text-xs font-medium uppercase tracking-widest hover:bg-[#9A3D24] transition-colors cursor-pointer"
             >
               {artwork.status === 'Reserved'
                 ? 'Join Waitlist / Enquire'
@@ -263,18 +263,18 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
               <button
                 type="button"
                 onClick={handlePrev}
-                className="inline-flex items-center gap-1.5 px-4 py-2 border border-[#D9C2BA] rounded-[2px] text-xs uppercase tracking-widest text-[#252525] hover:bg-[#EDE9E0] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 border border-[#D6CEC0] rounded-[2px] text-xs uppercase tracking-widest text-[#1D1E1C] hover:bg-[#EBE5DA] transition-colors cursor-pointer"
               >
                 <ChevronLeft className="w-4 h-4" aria-hidden="true" />
                 <span>Previous</span>
               </button>
-              <span className="text-xs text-[#53433E] tabular-nums">
+              <span className="text-xs text-[#4C4942] tabular-nums">
                 {currentIndex! + 1} / {artworks.length}
               </span>
               <button
                 type="button"
                 onClick={handleNext}
-                className="inline-flex items-center gap-1.5 px-4 py-2 border border-[#D9C2BA] rounded-[2px] text-xs uppercase tracking-widest text-[#252525] hover:bg-[#EDE9E0] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 border border-[#D6CEC0] rounded-[2px] text-xs uppercase tracking-widest text-[#1D1E1C] hover:bg-[#EBE5DA] transition-colors cursor-pointer"
               >
                 <span>Next</span>
                 <ChevronRight className="w-4 h-4" aria-hidden="true" />

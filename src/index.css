@@ -1,54 +1,100 @@
 @import "tailwindcss";
 
 @theme {
-  --color-warm-ivory: #F7F4ED;
-  --color-deep-charcoal: #252525;
-  --color-terracotta: #B66B50;
-  --color-muted-sage: #A4A995;
-  --color-antique-gold: #C5A46D;
-
-  --color-primary: #8F4C33;
-  --color-primary-container: #F6DDD6;
-  --color-on-primary-container: #380D00;
-  --color-secondary: #444939;
-  --color-secondary-container: #E0E5CF;
-  --color-on-secondary-container: #191D10;
-  --color-tertiary: #755A2A;
-
-  --color-surface: #F7F4ED;
-  --color-surface-lowest: #FFFBFB;
-  --color-surface-low: #F3F0EF;
-  --color-surface-container: #EDE9E0;
-  --color-surface-high: #E4E2E1;
-
-  --color-on-surface: #252525;
-  --color-on-surface-variant: #53433E;
-  --color-outline: #86736D;
-  --color-outline-variant: #D9C2BA;
-  --color-scrim: #1B1C1C;
+  --color-obsidian: #121513;
+  --color-forest-room: #182921;
+  --color-lapis: #1F3B5C;
+  --color-warm-ivory: #F8F5EE;
+  --color-limestone: #EBE5DA;
+  --color-deep-charcoal: #1D1E1C;
+  --color-terracotta: #9A3D24;
+  --color-muted-sage: #8B9682;
+  --color-antique-gold: #C8A25A;
 
   --font-headline: "Playfair Display", Georgia, serif;
   --font-artwork: "Cormorant Garamond", Georgia, serif;
   --font-body: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
+@keyframes fadeUpReveal {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroCanvasReveal {
+  from {
+    opacity: 0;
+    transform: scale(1.035);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes spotlightBreath {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.72;
+  }
+}
+
+@keyframes modalScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
 @layer base {
   html {
-    background-color: var(--color-surface);
-    color: var(--color-on-surface);
+    background-color: var(--color-warm-ivory);
+    color: var(--color-deep-charcoal);
     font-family: var(--font-body);
   }
 
-  h1, h2 {
+  h1,
+  h2 {
     text-wrap: balance;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
+    *,
+    *::before,
+    *::after {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
     }
   }
+}
+
+.animate-fade-up {
+  animation: fadeUpReveal 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-hero-canvas {
+  animation: heroCanvasReveal 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-spotlight-breath {
+  animation: spotlightBreath 7s ease-in-out infinite;
+}
+
+.animate-modal-in {
+  animation: modalScaleIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
 }

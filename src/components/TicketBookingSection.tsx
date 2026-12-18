@@ -6,6 +6,7 @@ import {
   TIME_SLOTS,
   TicketTier,
 } from '../data/exhibitionData';
+import { useReveal } from '../hooks/useReveal';
 
 const STORAGE_KEY = 'art_sanctuary_booked_passes_v1';
 
@@ -23,8 +24,8 @@ function buildExhibitionOpenDates(): OpenDateOption[] {
   const end = new Date('2026-04-12T12:00:00');
 
   for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
-    const dayOfWeek = d.getDay(); // 0 = Sun, 1 = Mon
-    if (dayOfWeek === 1) continue; // Closed Mondays
+    const dayOfWeek = d.getDay();
+    if (dayOfWeek === 1) continue;
     const iso = d.toISOString().slice(0, 10);
     results.push({
       iso,
@@ -68,6 +69,7 @@ function parseIsoDetails(iso: string): {
 }
 
 export const TicketBookingSection: React.FC = () => {
+  const { ref, isVisible } = useReveal(0.05);
   const openDates = useMemo(() => buildExhibitionOpenDates(), []);
   const quickDates = useMemo(() => openDates.slice(0, 8), [openDates]);
 
@@ -162,22 +164,27 @@ export const TicketBookingSection: React.FC = () => {
   return (
     <section
       id="tickets"
-      className="bg-[#EDE9E0] border-y border-[#D9C2BA] py-20 lg:py-24"
+      ref={ref}
+      className="bg-[#EBE5DA] border-y border-[#D6CEC0] py-20 lg:py-24"
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 border-b border-[#D9C2BA] pb-8">
+      <div
+        className={`max-w-7xl mx-auto px-5 sm:px-8 transition-all duration-700 ease-out ${
+          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
+        }`}
+      >
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 border-b border-[#D6CEC0] pb-8">
           <div className="flex flex-col gap-2 max-w-2xl">
-            <span className="text-xs font-medium uppercase tracking-widest text-[#8F4C33]">
+            <span className="text-xs font-medium uppercase tracking-widest text-[#1F3B5C]">
               Exhibition Passes · Timed Entry
             </span>
-            <h2 className="font-headline text-3xl sm:text-4xl lg:text-5xl font-medium text-[#252525]">
+            <h2 className="font-headline text-3xl sm:text-4xl lg:text-5xl font-medium text-[#1D1E1C]">
               Reserve Your Gallery Visit
             </h2>
-            <p className="text-base sm:text-[17px] text-[#53433E] mt-1">
+            <p className="text-base sm:text-[17px] text-[#4C4942] mt-1">
               Select your preferred day, calendar date, and timed entry window to experience the collection in quiet comfort.
             </p>
           </div>
-          <div className="text-xs text-[#53433E] flex flex-col sm:items-end gap-1">
+          <div className="text-xs text-[#4C4942] flex flex-col sm:items-end gap-1">
             <span>Open Tuesday – Sunday · 10:30 AM – 6:30 PM</span>
             <span>Closed Mondays · The Courtyard Gallery, Kala Ghoda</span>
           </div>
@@ -187,20 +194,19 @@ export const TicketBookingSection: React.FC = () => {
           {/* Left 7 Columns: Day, Date, Time & Pass Selection */}
           <div className="lg:col-span-7 flex flex-col gap-8">
             {/* Step 1: Day & Date Selection */}
-            <div className="bg-[#FFFBFB] border border-[#D9C2BA] rounded-[4px] p-6 sm:p-7 flex flex-col gap-5">
+            <div className="bg-white border border-[#D6CEC0] rounded-[4px] p-6 sm:p-7 flex flex-col gap-5">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5">
-                  <Calendar className="w-4 h-4 text-[#8F4C33]" aria-hidden="true" />
-                  <h3 className="font-headline text-xl font-medium text-[#252525]">
+                  <Calendar className="w-4 h-4 text-[#182921]" aria-hidden="true" />
+                  <h3 className="font-headline text-xl font-medium text-[#1D1E1C]">
                     01. Choose Day &amp; Date
                   </h3>
                 </div>
-                <span className="text-xs text-[#53433E]">
+                <span className="text-xs text-[#4C4942]">
                   March 14 – April 12, 2026
                 </span>
               </div>
 
-              {/* Quick Day + Date Grid */}
               <div
                 className="grid grid-cols-2 sm:grid-cols-4 gap-2.5"
                 role="radiogroup"
@@ -216,15 +222,15 @@ export const TicketBookingSection: React.FC = () => {
                         setSelectedDateIso(item.iso);
                         setFormError('');
                       }}
-                      className={`p-3 rounded-[2px] border text-left transition-colors cursor-pointer ${
+                      className={`p-3 rounded-[2px] border text-left transition-all duration-200 cursor-pointer ${
                         isSelected
-                          ? 'bg-[#252525] text-[#F7F4ED] border-[#252525]'
-                          : 'bg-[#F7F4ED] text-[#252525] border-[#D9C2BA] hover:border-[#8F4C33]'
+                          ? 'bg-[#182921] text-[#F8F5EE] border-[#182921] -translate-y-0.5'
+                          : 'bg-[#F8F5EE] text-[#1D1E1C] border-[#D6CEC0] hover:border-[#182921]'
                       }`}
                     >
                       <span
                         className={`block text-[11px] uppercase tracking-widest ${
-                          isSelected ? 'text-[#C5A46D]' : 'text-[#53433E]'
+                          isSelected ? 'text-[#C8A25A]' : 'text-[#4C4942]'
                         }`}
                       >
                         {item.weekdayShort}
@@ -237,10 +243,9 @@ export const TicketBookingSection: React.FC = () => {
                 })}
               </div>
 
-              {/* Calendar Date Picker */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-[#D9C2BA] pt-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-[#D6CEC0] pt-4">
                 <label className="flex flex-col gap-1.5 sm:max-w-xs w-full">
-                  <span className="text-xs uppercase tracking-widest text-[#53433E]">
+                  <span className="text-xs uppercase tracking-widest text-[#4C4942]">
                     Or Pick Any Exhibition Date
                   </span>
                   <input
@@ -252,22 +257,22 @@ export const TicketBookingSection: React.FC = () => {
                       setSelectedDateIso(e.target.value);
                       setFormError('');
                     }}
-                    className="bg-[#F7F4ED] border border-[#D9C2BA] rounded-[2px] px-3.5 py-2 text-sm text-[#252525] tabular-nums focus:border-[#8F4C33] focus:outline-none"
+                    className="bg-[#F8F5EE] border border-[#D6CEC0] rounded-[2px] px-3.5 py-2 text-sm text-[#1D1E1C] tabular-nums focus:border-[#182921] focus:outline-none"
                   />
                 </label>
 
                 <div className="text-sm">
                   {dateDetails.isValidRange && !dateDetails.isMonday ? (
                     <div className="sm:text-right">
-                      <span className="text-xs uppercase tracking-widest text-[#444939] block">
+                      <span className="text-xs uppercase tracking-widest text-[#182921] block">
                         Selected Day
                       </span>
-                      <span className="font-medium text-[#252525]">
+                      <span className="font-medium text-[#1D1E1C]">
                         {dateDetails.weekdayFull}, {dateDetails.dateFull}
                       </span>
                     </div>
                   ) : (
-                    <p className="text-xs text-[#8F4C33] font-medium">
+                    <p className="text-xs text-[#9A3D24] font-medium">
                       {dateDetails.isMonday
                         ? 'Closed Mondays — please pick Tuesday through Sunday.'
                         : 'Select a date between March 14 and April 12, 2026.'}
@@ -278,10 +283,10 @@ export const TicketBookingSection: React.FC = () => {
             </div>
 
             {/* Step 2: Timed Entry Slot */}
-            <div className="bg-[#FFFBFB] border border-[#D9C2BA] rounded-[4px] p-6 sm:p-7 flex flex-col gap-5">
+            <div className="bg-white border border-[#D6CEC0] rounded-[4px] p-6 sm:p-7 flex flex-col gap-5">
               <div className="flex items-center gap-2.5">
-                <Clock className="w-4 h-4 text-[#8F4C33]" aria-hidden="true" />
-                <h3 className="font-headline text-xl font-medium text-[#252525]">
+                <Clock className="w-4 h-4 text-[#182921]" aria-hidden="true" />
+                <h3 className="font-headline text-xl font-medium text-[#1D1E1C]">
                   02. Select Entry Time
                 </h3>
               </div>
@@ -298,10 +303,10 @@ export const TicketBookingSection: React.FC = () => {
                       key={slot.id}
                       type="button"
                       onClick={() => setSelectedSlotId(slot.id)}
-                      className={`p-4 rounded-[2px] border text-left transition-colors cursor-pointer flex items-center justify-between gap-3 ${
+                      className={`p-4 rounded-[2px] border text-left transition-all duration-200 cursor-pointer flex items-center justify-between gap-3 ${
                         active
-                          ? 'bg-[#252525] text-[#F7F4ED] border-[#252525]'
-                          : 'bg-[#F7F4ED] text-[#252525] border-[#D9C2BA] hover:border-[#8F4C33]'
+                          ? 'bg-[#182921] text-[#F8F5EE] border-[#182921]'
+                          : 'bg-[#F8F5EE] text-[#1D1E1C] border-[#D6CEC0] hover:border-[#182921]'
                       }`}
                     >
                       <div>
@@ -310,7 +315,7 @@ export const TicketBookingSection: React.FC = () => {
                         </span>
                         <span
                           className={`block text-xs mt-0.5 ${
-                            active ? 'text-[#C5A46D]' : 'text-[#53433E]'
+                            active ? 'text-[#C8A25A]' : 'text-[#4C4942]'
                           }`}
                         >
                           {slot.label}
@@ -318,7 +323,7 @@ export const TicketBookingSection: React.FC = () => {
                       </div>
                       <span
                         className={`text-[11px] uppercase tracking-wider tabular-nums shrink-0 ${
-                          active ? 'text-[#F7F4ED]/80' : 'text-[#444939]'
+                          active ? 'text-[#F8F5EE]/80' : 'text-[#182921]'
                         }`}
                       >
                         {slot.spotsLeft} left
@@ -330,25 +335,24 @@ export const TicketBookingSection: React.FC = () => {
             </div>
 
             {/* Step 3: Pass Tier & Quantity */}
-            <div className="bg-[#FFFBFB] border border-[#D9C2BA] rounded-[4px] p-6 sm:p-7 flex flex-col gap-5">
+            <div className="bg-white border border-[#D6CEC0] rounded-[4px] p-6 sm:p-7 flex flex-col gap-5">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div className="flex items-center gap-2.5">
-                  <Ticket className="w-4 h-4 text-[#8F4C33]" aria-hidden="true" />
-                  <h3 className="font-headline text-xl font-medium text-[#252525]">
+                  <Ticket className="w-4 h-4 text-[#182921]" aria-hidden="true" />
+                  <h3 className="font-headline text-xl font-medium text-[#1D1E1C]">
                     03. Pass Tier &amp; Guests
                   </h3>
                 </div>
 
-                {/* Guest Stepper */}
-                <div className="inline-flex items-center gap-3 border border-[#D9C2BA] bg-[#F7F4ED] rounded-[2px] px-2.5 py-1">
-                  <span className="text-xs uppercase tracking-widest text-[#53433E] mr-1">
+                <div className="inline-flex items-center gap-3 border border-[#D6CEC0] bg-[#F8F5EE] rounded-[2px] px-2.5 py-1">
+                  <span className="text-xs uppercase tracking-widest text-[#4C4942] mr-1">
                     Guests
                   </span>
                   <button
                     type="button"
                     aria-label="Decrease guests"
                     onClick={() => setGuests((g) => Math.max(1, g - 1))}
-                    className="w-7 h-7 inline-flex items-center justify-center text-[#252525] hover:bg-[#EDE9E0] rounded-[2px] cursor-pointer"
+                    className="w-7 h-7 inline-flex items-center justify-center text-[#1D1E1C] hover:bg-[#EBE5DA] rounded-[2px] cursor-pointer"
                   >
                     <Minus className="w-3.5 h-3.5" />
                   </button>
@@ -359,7 +363,7 @@ export const TicketBookingSection: React.FC = () => {
                     type="button"
                     aria-label="Increase guests"
                     onClick={() => setGuests((g) => Math.min(6, g + 1))}
-                    className="w-7 h-7 inline-flex items-center justify-center text-[#252525] hover:bg-[#EDE9E0] rounded-[2px] cursor-pointer"
+                    className="w-7 h-7 inline-flex items-center justify-center text-[#1D1E1C] hover:bg-[#EBE5DA] rounded-[2px] cursor-pointer"
                   >
                     <Plus className="w-3.5 h-3.5" />
                   </button>
@@ -376,21 +380,21 @@ export const TicketBookingSection: React.FC = () => {
                       onClick={() => setSelectedTierId(tier.id)}
                       className={`w-full p-4 rounded-[2px] border text-left transition-colors cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-2 ${
                         active
-                          ? 'bg-[#F3F0EF] border-[#8F4C33]'
-                          : 'bg-[#F7F4ED] border-[#D9C2BA] hover:border-[#252525]'
+                          ? 'bg-[#182921]/5 border-[#182921]'
+                          : 'bg-[#F8F5EE] border-[#D6CEC0] hover:border-[#1D1E1C]'
                       }`}
                     >
                       <div>
-                        <p className="text-sm font-medium text-[#252525]">
+                        <p className="text-sm font-medium text-[#1D1E1C]">
                           {tier.name}
                         </p>
-                        <p className="text-xs text-[#53433E] mt-0.5">
+                        <p className="text-xs text-[#4C4942] mt-0.5">
                           {tier.includes}
                         </p>
                       </div>
-                      <span className="text-base font-medium text-[#252525] tabular-nums shrink-0">
+                      <span className="text-base font-medium text-[#1D1E1C] tabular-nums shrink-0">
                         {tier.priceFormatted}{' '}
-                        <span className="text-xs font-normal text-[#53433E]">/ guest</span>
+                        <span className="text-xs font-normal text-[#4C4942]">/ guest</span>
                       </span>
                     </button>
                   );
@@ -403,45 +407,45 @@ export const TicketBookingSection: React.FC = () => {
           <div className="lg:col-span-5 flex flex-col gap-6 lg:sticky lg:top-24">
             <form
               onSubmit={handleBookPass}
-              className="bg-[#FFFBFB] border border-[#D9C2BA] rounded-[4px] p-6 sm:p-8 flex flex-col gap-5"
+              className="bg-white border border-[#D6CEC0] rounded-[4px] p-6 sm:p-8 flex flex-col gap-5 shadow-sm"
             >
-              <div className="border-b border-[#D9C2BA] pb-4">
-                <span className="text-xs uppercase tracking-widest text-[#755A2A]">
+              <div className="border-b border-[#D6CEC0] pb-4">
+                <span className="text-xs uppercase tracking-widest text-[#9A3D24]">
                   Booking Summary
                 </span>
-                <h3 className="font-headline text-2xl font-medium text-[#252525] mt-1">
+                <h3 className="font-headline text-2xl font-medium text-[#1D1E1C] mt-1">
                   Exhibition Entry Pass
                 </h3>
               </div>
 
-              <dl className="divide-y divide-[#D9C2BA] text-sm">
+              <dl className="divide-y divide-[#D6CEC0] text-sm">
                 <div className="py-2.5 flex items-center justify-between gap-4">
-                  <dt className="text-xs uppercase tracking-widest text-[#53433E]">Day</dt>
-                  <dd className="text-[#252525] font-medium">
+                  <dt className="text-xs uppercase tracking-widest text-[#4C4942]">Day</dt>
+                  <dd className="text-[#1D1E1C] font-medium">
                     {dateDetails.weekdayFull || '—'}
                   </dd>
                 </div>
                 <div className="py-2.5 flex items-center justify-between gap-4">
-                  <dt className="text-xs uppercase tracking-widest text-[#53433E]">Date</dt>
-                  <dd className="text-[#252525] tabular-nums">
+                  <dt className="text-xs uppercase tracking-widest text-[#4C4942]">Date</dt>
+                  <dd className="text-[#1D1E1C] tabular-nums">
                     {dateDetails.dateFull || '—'}
                   </dd>
                 </div>
                 <div className="py-2.5 flex items-center justify-between gap-4">
-                  <dt className="text-xs uppercase tracking-widest text-[#53433E]">Time</dt>
-                  <dd className="text-[#252525] tabular-nums">{selectedSlot.time}</dd>
+                  <dt className="text-xs uppercase tracking-widest text-[#4C4942]">Time</dt>
+                  <dd className="text-[#1D1E1C] tabular-nums">{selectedSlot.time}</dd>
                 </div>
                 <div className="py-2.5 flex items-center justify-between gap-4">
-                  <dt className="text-xs uppercase tracking-widest text-[#53433E]">Pass</dt>
-                  <dd className="text-[#252525] text-right">
+                  <dt className="text-xs uppercase tracking-widest text-[#4C4942]">Pass</dt>
+                  <dd className="text-[#1D1E1C] text-right">
                     {selectedTier.name} × {guests}
                   </dd>
                 </div>
                 <div className="py-3 flex items-center justify-between gap-4">
-                  <dt className="text-xs uppercase tracking-widest text-[#252525] font-medium">
+                  <dt className="text-xs uppercase tracking-widest text-[#1D1E1C] font-medium">
                     Total
                   </dt>
-                  <dd className="font-headline text-2xl font-medium text-[#252525] tabular-nums">
+                  <dd className="font-headline text-2xl font-medium text-[#1D1E1C] tabular-nums">
                     ₹{totalAmount.toLocaleString('en-IN')}
                   </dd>
                 </div>
@@ -449,7 +453,7 @@ export const TicketBookingSection: React.FC = () => {
 
               <div className="flex flex-col gap-4 pt-1">
                 <label className="flex flex-col gap-1.5">
-                  <span className="text-xs uppercase tracking-widest text-[#252525]">
+                  <span className="text-xs uppercase tracking-widest text-[#1D1E1C]">
                     Full Name
                   </span>
                   <input
@@ -458,12 +462,12 @@ export const TicketBookingSection: React.FC = () => {
                     value={visitorName}
                     onChange={(e) => setVisitorName(e.target.value)}
                     placeholder="Siddharth Nair"
-                    className="w-full bg-[#F7F4ED] border border-[#D9C2BA] rounded-[2px] px-3.5 py-2.5 text-sm text-[#252525] placeholder:text-[#53433E]/60 focus:border-[#8F4C33] focus:outline-none"
+                    className="w-full bg-[#F8F5EE] border border-[#D6CEC0] rounded-[2px] px-3.5 py-2.5 text-sm text-[#1D1E1C] placeholder:text-[#4C4942]/60 focus:border-[#182921] focus:outline-none"
                   />
                 </label>
 
                 <label className="flex flex-col gap-1.5">
-                  <span className="text-xs uppercase tracking-widest text-[#252525]">
+                  <span className="text-xs uppercase tracking-widest text-[#1D1E1C]">
                     Email for E-Pass
                   </span>
                   <input
@@ -472,25 +476,25 @@ export const TicketBookingSection: React.FC = () => {
                     value={visitorEmail}
                     onChange={(e) => setVisitorEmail(e.target.value)}
                     placeholder="you@domain.in"
-                    className="w-full bg-[#F7F4ED] border border-[#D9C2BA] rounded-[2px] px-3.5 py-2.5 text-sm text-[#252525] placeholder:text-[#53433E]/60 focus:border-[#8F4C33] focus:outline-none"
+                    className="w-full bg-[#F8F5EE] border border-[#D6CEC0] rounded-[2px] px-3.5 py-2.5 text-sm text-[#1D1E1C] placeholder:text-[#4C4942]/60 focus:border-[#182921] focus:outline-none"
                   />
                 </label>
               </div>
 
               {formError && (
-                <p role="alert" className="text-xs text-[#8F4C33] font-medium">
+                <p role="alert" className="text-xs text-[#9A3D24] font-medium">
                   {formError}
                 </p>
               )}
 
               <button
                 type="submit"
-                className="w-full inline-flex items-center justify-center bg-[#8F4C33] text-white px-6 py-3.5 rounded-[2px] text-xs font-medium uppercase tracking-widest hover:bg-[#252525] transition-colors cursor-pointer"
+                className="w-full inline-flex items-center justify-center bg-[#182921] text-[#F8F5EE] px-6 py-3.5 rounded-[2px] text-xs font-medium uppercase tracking-widest hover:bg-[#9A3D24] transition-colors cursor-pointer"
               >
                 Buy &amp; Confirm Ticket
               </button>
 
-              <p className="text-xs text-[#53433E] text-center">
+              <p className="text-xs text-[#4C4942] text-center">
                 Pay at gallery desk or receive instant digital pass confirmation.
               </p>
             </form>
@@ -499,25 +503,25 @@ export const TicketBookingSection: React.FC = () => {
             {confirmedPass && (
               <div
                 aria-live="polite"
-                className="bg-[#252525] text-[#F7F4ED] border border-[#C5A46D] rounded-[4px] p-6 flex flex-col gap-4"
+                className="animate-fade-up bg-[#121513] text-[#F8F5EE] border border-[#C8A25A] rounded-[4px] p-6 flex flex-col gap-4"
               >
                 <div className="flex items-start justify-between gap-3 border-b border-white/15 pb-3.5">
-                  <div className="flex items-center gap-2 text-[#C5A46D]">
+                  <div className="flex items-center gap-2 text-[#C8A25A]">
                     <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
                     <span className="text-xs uppercase tracking-widest">
                       Confirmed Gallery Pass
                     </span>
                   </div>
-                  <span className="font-mono text-xs text-[#F7F4ED]/80 tabular-nums">
+                  <span className="font-mono text-xs text-[#F8F5EE]/80 tabular-nums">
                     {confirmedPass.reference}
                   </span>
                 </div>
 
                 <div>
-                  <p className="font-artwork italic text-xl text-[#F7F4ED]">
+                  <p className="font-artwork italic text-xl text-[#F8F5EE]">
                     {confirmedPass.visitorName}
                   </p>
-                  <p className="text-xs text-[#A4A995] mt-0.5">
+                  <p className="text-xs text-[#C8A25A] mt-0.5">
                     {confirmedPass.tierName} · {confirmedPass.guests}{' '}
                     {confirmedPass.guests === 1 ? 'Guest' : 'Guests'}
                   </p>
@@ -525,31 +529,31 @@ export const TicketBookingSection: React.FC = () => {
 
                 <div className="grid grid-cols-2 gap-3 text-xs border-y border-white/15 py-3">
                   <div>
-                    <span className="uppercase tracking-widest text-[#A4A995] block">
+                    <span className="uppercase tracking-widest text-white/60 block">
                       Day &amp; Date
                     </span>
-                    <span className="text-[#F7F4ED] mt-0.5 block">
+                    <span className="text-[#F8F5EE] mt-0.5 block">
                       {confirmedPass.dayLabel}, {confirmedPass.dateFormatted}
                     </span>
                   </div>
                   <div>
-                    <span className="uppercase tracking-widest text-[#A4A995] block">
+                    <span className="uppercase tracking-widest text-white/60 block">
                       Entry Window
                     </span>
-                    <span className="text-[#F7F4ED] mt-0.5 block tabular-nums">
+                    <span className="text-[#F8F5EE] mt-0.5 block tabular-nums">
                       {confirmedPass.timeSlot}
                     </span>
                   </div>
                 </div>
 
                 <div className="flex items-center justify-between gap-3">
-                  <span className="text-xs text-[#A4A995] tabular-nums">
+                  <span className="text-xs text-white/75 tabular-nums">
                     Total: ₹{confirmedPass.totalAmount.toLocaleString('en-IN')}
                   </span>
                   <button
                     type="button"
                     onClick={() => window.print()}
-                    className="inline-flex items-center gap-1.5 text-xs uppercase tracking-widest text-[#C5A46D] hover:text-white transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 text-xs uppercase tracking-widest text-[#C8A25A] hover:text-white transition-colors cursor-pointer"
                   >
                     <Printer className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>Print Pass</span>
