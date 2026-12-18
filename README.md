@@ -1,5 +1,7 @@
 # 🎨 Art Exhibition 2027
 
+
+
 ### Where Art Meets Emotion, Creativity & Imagination.
 
 An elegant digital art exhibition platform created to showcase emerging artistic talent, celebrate original paintings, and bring the experience of a local art gallery to the digital world.
